@@ -1,0 +1,178 @@
+ForgePilot Agent trial session (real output, offline demo mode, no Gemini key set)
+Author: Aryanmouli Cherupalli
+
+you> explain: import csv
+
+def load_users(path):
+    users = []
+    for row in csv.DictReader(open(path)):
+        if row['active']:
+            users.append(row)
+    return users
+[offline demo mode] plan: Detect language, map structure, summarise plainly
+Language looks like: python (structural analysis, offline).
+Size: 8 lines, 0 comment lines.
+Functions: load_users
+Classes: none found
+Loops: 1. Conditionals: 1. Return statements: 1.
+Imports: csv
+In plain words, this snippet defines 1 function(s), repeats work with 1 loop(s), branches on 1 condition(s), hands a value back to its caller.
+Note: this is honest structural analysis, not a full semantic read. Paste it to Gemini with a key set for a deeper walkthrough.
+
+you> review: api_key = 'REPLACE_ME_DEMO_VALUE'
+
+def fetch(url, cache={}):
+    try:
+        return cache[url]
+    except:
+        print('failed')  # TODO handle properly
+[offline demo mode] plan: Scan line by line, redact secrets, score, recount
+Review complete. Score: 53/100. Findings: 5 (critical 1, high 0, medium 2, low 2).
+  line 1 [critical] hardcoded secret value (redacted, never echoed). Move it to an environment variable and rotate it.
+  line 3 [medium] mutable default argument is shared between calls. Use None and create it inside.
+  line 6 [medium] bare except swallows every error, including real bugs. Catch a specific exception.
+  line 7 [low] print/debug output left in. Use logging, or remove before shipping.
+  line 7 [low] TODO/FIXME marker still open.
+Verified by recount: 5 findings in the severity buckets.
+
+you> debug: Traceback (most recent call last):
+  File 'app.py', line 12, in <module>
+KeyError: 'email'
+[offline demo mode] plan: Match the error, explain plainly, give fix steps
+This looks like: KeyError.
+In plain words: Code asked a dictionary for a key that is not in it.
+Fix steps:
+  1. Print the dictionary keys before the lookup.
+  2. Use .get(key, default) when the key may be missing.
+  3. Check spelling and case of the key name.
+Matched from the error text you pasted. If the failing line is different, paste the full traceback.
+
+you> complexity: for i in items:
+    for j in items:
+        if i == j:
+            print(i)
+[offline demo mode] plan: Measure loop nesting and recursion, estimate Big O
+Estimated time complexity: O(n^2).
+Why: a loop runs inside another loop, so n items each trigger up to n more steps.
+Honest note: this is a structural estimate from loop nesting and recursion, not a proof. Hidden costs inside called functions can change it.
+
+you> write a function to validate email
+[offline demo mode] plan: Match a real template in your preferred language, or label a skeleton
+Here is a real python template for 'validate email':
+
+import re
+
+def validate_email(email):
+    """Return True when the address looks like a valid email."""
+    pattern = r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+    return bool(re.match(pattern, email.strip()))
+
+Test it with your own inputs before shipping. Say 'remember my language is python' or 'remember my language is javascript' to switch language.
+
+you> tests for: def add(a, b):
+[offline demo mode] plan: Read the signature, build happy, edge, and error cases
+Pytest skeleton (fill in the expected values):
+
+import pytest
+
+
+def test_add_happy_path():
+    assert add(2, 2) == ...  # expected result
+
+
+def test_add_edge_case():
+    # empty, zero, or boundary input
+    assert add(2, 2) is not None
+
+
+def test_add_error_case():
+    with pytest.raises((TypeError, ValueError)):
+        add(None)
+
+you> git undo last commit keep changes
+[offline demo mode] plan: Map plain words to the exact git command, explain, label risk
+Run this yourself:
+  git reset --soft HEAD~1
+Undoes the last commit but keeps all its changes staged, ready to commit again. Risk: low. ForgePilot never runs git for you.
+
+you> git force push
+[offline demo mode] plan: Classify risk, gate destructive git behind approval
+That git move is destructive, so it went to the approval inbox as request 1 [high risk]. Overwrites the remote branch with your local one. The lease variant refuses if someone else pushed in the meantime, which is safer than plain force. Say approve 1 to reveal the command, or reject 1.
+
+you> approvals
+[offline demo mode] plan: Use approval_inbox
+Waiting for your yes (commands stay hidden until approved):
+  Request 1 [high risk] A destructive git move was requested. Overwrites the remote branch with your local one. The lease variant refuses if someone else pushed in the meantime, which is safer than plain force. The command stays hidden until you approve, and ForgePilot still never runs it. Expires Wed Dec 23, 2:47 PM. Say approve 1, edit 1 <safer command>, reject 1, or snooze 1.
+
+you> approve 1
+[offline demo mode] plan: Use approval_inbox
+Approved request 1. Here is the command, shown only now:
+  git push --force-with-lease
+Warning: ForgePilot never runs commands for you. Read it once more, then run it yourself only if you still want to. Verified: approval recorded.
+
+you> regex for email
+[offline demo mode] plan: Look up the pattern, run it on examples to verify
+Regex for email: ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$
+In plain words: letters/digits and ._%+- , then @, then a domain, a dot, and a 2+ letter ending.
+Verified by actually running it:
+  matches: ada@example.com -> True
+  matches: first.last+tag@sub.domain.co -> True
+  rejects: not-an-email -> True
+  rejects: ada@.com -> True
+Verified: True.
+
+you> remember my language is javascript
+[offline demo mode] plan: Use memory
+Saved: language is javascript. Verified in memory.
+
+you> write a function to debounce a search box
+[offline demo mode] plan: Match a real template in your preferred language, or label a skeleton
+Here is a real javascript template for 'debounce':
+
+function debounce(fn, wait = 300) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), wait);
+  };
+}
+
+Test it with your own inputs before shipping. Say 'remember my language is python' or 'remember my language is javascript' to switch language.
+
+you> remind me tomorrow to review the pull request
+[offline demo mode] plan: Use reminders
+Reminder 2 saved: review the pull request (due 2026-12-22). Verified in your reminders.
+
+you> follow up on the API refactor
+[offline demo mode] plan: Use followups
+Tracking follow up 3: the API refactor. It stays open until you resolve it. Verified.
+
+you> briefing
+[offline demo mode] plan: Use briefing
+Daily briefing
+Reminders due: 0
+Reminders upcoming: 1
+Open follow ups: 1
+  3. the API refactor
+Approvals waiting: 0
+Code reviews run so far: 1
+Preferred language: javascript
+
+you> help
+[offline demo mode] plan: Use help
+ForgePilot commands (plain words work, paste code after a colon):
+  explain: <paste code>            structural walkthrough of a snippet
+  review: <paste code>             line numbered findings, secrets redacted
+  debug: <paste an error>          plain explanation and fix steps
+  complexity: <paste code>         Big O estimate and why
+  write a function to validate email   (also: read csv, retry with backoff,
+      debounce, fetch json, slugify, chunk a list, palindrome, flatten)
+  tests for: def add(a, b):        pytest or jest skeleton from the signature
+  git undo last commit keep changes | git create new branch feature-x
+  git see what changed | git force push (approval first, never executed)
+  regex for email | regex for uuid | explain regex ^\d{4}$
+  remember my language is javascript | what do you remember | forget everything
+  remind me tomorrow to review the pull request | reminders | done reminder 1
+  follow up on the API refactor | follow ups | resolve follow up 1
+  approvals | approve 1 | edit 1 <safer command> | reject 1 | snooze 1
+  briefing | help
