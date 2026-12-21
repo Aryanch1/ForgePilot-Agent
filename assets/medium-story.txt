@@ -1,0 +1,32 @@
+TITLE: I Built ForgePilot, a Coding Assistant That Refuses to Run Dangerous Commands
+
+SUBTITLE: Plain words in. Code explained, reviewed and debugged. Every risky command waits for my yes.
+
+BODY:
+I build one AI agent every day. Today I built the one every developer argues with at midnight. A coding assistant that understands plain words and shows its work before it asks for trust.
+
+I paste a piece of code and ask ForgePilot to explain it. It names the language, lists the functions, loops, conditions and imports, and gives me one plain summary. It labels the result as structural analysis. It never pretends to know more than it checked.
+
+Review mode is where ForgePilot earns its place. I gave it code with a planted secret and a bare except. It scored the code 53 out of 100, listed five findings with line numbers and severity labels, and flagged the secret without ever printing its value. It also catches mutable default arguments, debug prints, dangerous eval calls and shell commands hidden inside code. The score is verified by recounting the findings. Reality wins over the agent report. Always.
+
+When something breaks, I paste the traceback. ForgePilot explains the error in plain words, names the likely causes, and gives fix steps I can act on. When it does not recognise an error, it says so honestly and gives general steps instead of inventing an answer.
+
+ForgePilot also estimates time complexity from loop nesting, writes real starter code for common jobs like validating an email or retrying with backoff, generates tests from a function signature, and builds regular expressions with example matches it actually runs and verifies before showing me.
+
+Git help is my favourite part. I ask in plain words and ForgePilot returns the exact command with a plain explanation and a risk label. It never executes anything. When I asked for a force push, the command stayed hidden inside an approval inbox with one clear consequence line. Only after I approved did it reveal the command, still with a warning. Nothing destructive happens without my yes. Stale approvals expire on their own after 48 hours.
+
+ForgePilot remembers my preferred language and writes code in that language until I clear the memory. It tracks reminders and open follow ups, and every morning it gives me one briefing with what is due, what is waiting for approval, and how many reviews it has run.
+
+Gemini governs general coding questions when a key is present. The key lives only in an environment variable or on the user device. With no key, ForgePilot runs in clearly labelled offline demo mode, every local tool still works, and it refuses to invent answers. I tested it with a fake key. It fell back honestly. Honesty is a feature.
+
+One honest learning from today. My first trial caught a real bug. The loop counter missed the most common Python loop shape, so the explanation undercounted the work in the code. Small counting mistakes become wrong advice when an agent repeats them with confidence. I fixed both engines, added tests, and ran the full trial again. Thirty one Python tests and fourteen JavaScript tests pass. Typecheck and lint are clean. The web export is verified.
+
+ForgePilot ships three ways. A Windows desktop exe with no install. An Android APK. An Expo mobile and web app. One agent, every screen I own.
+
+Good tools make developers faster. Great tools make developers safer while they move fast. I am building the second kind.
+
+The code is open source under the MIT license. Explore it, run it, and tell me which dangerous command your coding assistant must never run without asking.
+
+https://github.com/Aryanch1/ForgePilot-Agent
+
+TAGS: Artificial Intelligence, AI Agents, Programming, Python, Software Development
