@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.expo/
+android/
+ios/
+__pycache__/
+*.pyc
+.env
+forgepilot-state.json
